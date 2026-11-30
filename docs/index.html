@@ -53,11 +53,11 @@
       <table>
         <tr><th>OS</th><th>File</th><th>How to start</th></tr>
         <tr><td>Windows</td><td><code>et-otp-v2-&lt;version&gt;-windows-x64-portable.zip</code></td><td>Extract it and double-click <code>et-otp-v2.bat</code>.</td></tr>
-        <tr><td>macOS (Apple silicon)</td><td><code>et-otp-v2-&lt;version&gt;-macos-arm64-portable.tar.gz</code></td><td>Extract it and double-click <code>et-otp-v2.command</code>. If it does not start, run <code>sh et-otp-v2.command</code> in Terminal.</td></tr>
+        <tr><td>macOS (Apple silicon)</td><td><code>et-otp-v2-&lt;version&gt;-macos-arm64-portable.tar.gz</code></td><td>Extract it and double-click <code>et-otp-v2.command</code>. The first time, macOS says that it cannot verify the file: close the message and press <b>Open Anyway</b> in <b>System Settings → Privacy &amp; Security</b>. You can also run <code>sh et-otp-v2.command</code> in Terminal.</td></tr>
         <tr><td>Linux</td><td><code>et-otp-v2-&lt;version&gt;-linux-x64-portable.tar.gz</code></td><td>Extract it and run <code>sh et-otp-v2.sh</code> in a terminal.</td></tr>
       </table>
     </div>
-    <p>The bundled Java executables are Amazon's original Corretto binaries with Amazon's signatures. On a company or organization computer, check your organization's software policy first.</p>
+    <p>The bundled Java executables are Amazon's original Corretto binaries with Amazon's signatures. On macOS, the launcher removes the mark of a downloaded file (quarantine) from the files in its folder when it starts for the first time. The bundled Java files are not notarized by Apple on their own, so with the mark macOS would ask about each of its files. On a company or organization computer, check your organization's software policy first.</p>
     <p>With Java 25 or later installed, you can also use the plain JAR:</p>
     <pre><code>java -jar et-otp-v2-&lt;version&gt;.jar</code></pre>
     <p>To build it yourself, run <code>mvn verify</code> and use the JAR in the <code>target</code> folder.</p>
