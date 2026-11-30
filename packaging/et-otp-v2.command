@@ -5,6 +5,12 @@
 #   -Detotp.config="$DIR/et-otp.properties"
 # before "$@" on the last line.
 DIR="$(cd "$(dirname "$0")" && pwd)"
+# A downloaded archive marks every extracted file as downloaded (quarantine). The bundled Java runtime is signed by
+# Amazon but not notarized on its own, so macOS would ask about each of its libraries in turn. Starting this file is
+# the consent to run the folder, so the mark is removed from the folder once, and macOS asks only about this file.
+if xattr -p com.apple.quarantine "$DIR/runtime/bin/java" >/dev/null 2>&1; then
+    xattr -dr com.apple.quarantine "$DIR" >/dev/null 2>&1
+fi
 # et-otp-v2.aot holds the classes as loaded and linked for the command line use, so it starts faster. Java uses it
 # only if it fits this runtime and jar; else Java starts as usual. The -X options keep the standard output for the
 # code: messages of Java go to the standard error output, and none is written about the cache.

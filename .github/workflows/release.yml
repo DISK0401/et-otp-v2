@@ -200,6 +200,18 @@ jobs:
           expect "${APP_NAME} ${VERSION}" --version
           echo training > pw.txt
           expect Training --list --password-stdin --config "$GITHUB_WORKSPACE/packaging/aot-training.properties" < pw.txt
+          # macOS marks the files of a downloaded archive (quarantine) and would ask about each library of the runtime;
+          # the launcher removes the mark from its folder. The files in legal are read-only and keep it, which is harmless.
+          if [ "$RUNNER_OS" = macOS ]; then
+            find "$dir" -type f ! -path '*/legal/*' -exec xattr -w com.apple.quarantine '0081;00000000;Test;' {} +
+            expect "${APP_NAME} ${VERSION}" --version
+            for f in "$dir/$LAUNCHER" "$dir/runtime/bin/java" "$dir/runtime/lib/server/libjvm.dylib" "$dir/runtime/lib/libawt.dylib"; do
+              if xattr -p com.apple.quarantine "$f" >/dev/null 2>&1; then
+                echo "::error::$f is still marked as downloaded"
+                exit 1
+              fi
+            done
+          fi
       - name: Check signatures of the bundled runtime
         if: runner.os == 'Windows'
         shell: pwsh

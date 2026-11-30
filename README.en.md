@@ -42,10 +42,10 @@ Download the portable edition for your OS from the [Releases page](https://githu
 | OS | File | How to start |
 |---|---|---|
 | Windows | `et-otp-v2-<version>-windows-x64-portable.zip` | Extract it and double-click `et-otp-v2.bat`. |
-| macOS (Apple silicon) | `et-otp-v2-<version>-macos-arm64-portable.tar.gz` | Extract it and double-click `et-otp-v2.command`. If it does not start, run `sh et-otp-v2.command` in Terminal. |
+| macOS (Apple silicon) | `et-otp-v2-<version>-macos-arm64-portable.tar.gz` | Extract it and double-click `et-otp-v2.command`. The first time, macOS says that it cannot verify the file: close the message and press "Open Anyway" in "System Settings → Privacy & Security". You can also run `sh et-otp-v2.command` in Terminal. |
 | Linux | `et-otp-v2-<version>-linux-x64-portable.tar.gz` | Extract it and run `sh et-otp-v2.sh` in a terminal. |
 
-The bundled Java executables are Amazon's original Corretto binaries with Amazon's signatures. On a company or organization computer, check your organization's software policy first.
+The bundled Java executables are Amazon's original Corretto binaries with Amazon's signatures. On macOS, the launcher removes the mark of a downloaded file (quarantine) from the files in its folder when it starts for the first time. The bundled Java files are not notarized by Apple on their own, so with the mark macOS would ask about each of its files. On a company or organization computer, check your organization's software policy first.
 
 ## Build and run
 

@@ -54,11 +54,11 @@
       <table>
         <tr><th>OS</th><th>ファイル</th><th>起動の方法</th></tr>
         <tr><td>Windows</td><td><code>et-otp-v2-&lt;バージョン&gt;-windows-x64-portable.zip</code></td><td>展開して <code>et-otp-v2.bat</code> をダブルクリックします。</td></tr>
-        <tr><td>macOS（Apple シリコン）</td><td><code>et-otp-v2-&lt;バージョン&gt;-macos-arm64-portable.tar.gz</code></td><td>展開して <code>et-otp-v2.command</code> をダブルクリックします。起動できない場合は、ターミナルで <code>sh et-otp-v2.command</code> を実行してください。</td></tr>
+        <tr><td>macOS（Apple シリコン）</td><td><code>et-otp-v2-&lt;バージョン&gt;-macos-arm64-portable.tar.gz</code></td><td>展開して <code>et-otp-v2.command</code> をダブルクリックします。初回は macOS が「検証できません」と確認を出すので、閉じてから「システム設定」の「プライバシーとセキュリティ」で「このまま開く」を押してください。ターミナルで <code>sh et-otp-v2.command</code> を実行しても起動できます。</td></tr>
         <tr><td>Linux</td><td><code>et-otp-v2-&lt;バージョン&gt;-linux-x64-portable.tar.gz</code></td><td>展開して、ターミナルで <code>sh et-otp-v2.sh</code> を実行します。</td></tr>
       </table>
     </div>
-    <p>同梱している Java の実行ファイルは、Amazon の署名が付いた Corretto のものをそのまま使っています。会社や組織のパソコンで使う場合は、ソフトウェアの利用について社内のルールを確かめてから使ってください。</p>
+    <p>同梱している Java の実行ファイルは、Amazon の署名が付いた Corretto のものをそのまま使っています。macOS 版のランチャーは、初めて起動したときに、フォルダの中のファイルからダウンロードしたことを示す印（隔離属性）を外します。同梱している Java のファイルは Apple の公証を単体では受けていないので、印が残っていると macOS がファイルごとに確認を出すためです。会社や組織のパソコンで使う場合は、ソフトウェアの利用について社内のルールを確かめてから使ってください。</p>
     <p>Java 25 以降が入っている環境では、JAR だけを使うこともできます。</p>
     <pre><code>java -jar et-otp-v2-&lt;バージョン&gt;.jar</code></pre>
     <p>自分でビルドする場合は <code>mvn verify</code> を実行し、<code>target</code> フォルダの JAR を使います。</p>
